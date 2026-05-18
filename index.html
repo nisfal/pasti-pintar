@@ -209,7 +209,8 @@
                 <div class="p-8">
                     <div class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded absolute top-4 right-4">
                         POPULER</div>
-                    <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Kursus Bahasa Inggris</h3>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Kursus Bahasa Inggris
+                    </h3>
                     <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">Penguasaan tata bahasa,
                         kosa kata, dan percakapan aktif dengan metode Native speaker immersion.</p>
                     <button onclick="location.href='#daftar'"
@@ -462,11 +463,12 @@
                         online yang berkualitas dan terjangkau bagi seluruh anak Indonesia.</p>
                     <div class="flex gap-4">
                         <a class="size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
-                            href="www.pastipintarindonesia.com">
+                            href="#">
                             <span class="material-symbols-outlined">public</span>
                         </a>
-                        <a class="size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
-                            href="#">
+                        <a id="shareBtn"
+                            class="relative z-50 size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer"
+                            href="javascript:void(0)">
                             <span class="material-symbols-outlined">share</span>
                         </a>
                         <a class="size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
@@ -592,6 +594,30 @@
                 btn.querySelector('span.font-semibold').classList.add('text-primary');
             }
         }
+        const shareBtn = document.getElementById('shareBtn');
+
+        shareBtn.addEventListener('click', async () => {
+            // Data yang akan dibagikan
+            const shareData = {
+                title: 'Pasti Pintar Indonesia',
+                text: 'Tingkatkan kemampuan akademis anak Anda dengan metode belajar yang seru, interaktif, dan dipandu oleh pengajar berpengalaman.',
+                url: window.location.href // Mengambil URL halaman saat ini
+            };
+
+            try {
+                if (navigator.share) {
+                    // Menggunakan Web Share API (Mobile Friendly)
+                    await navigator.share(shareData);
+                } else {
+                    // Fallback: Jika browser tidak mendukung share API (seperti di beberapa browser Desktop)
+                    // Misalnya: Menyalin link ke clipboard
+                    await navigator.clipboard.writeText(window.location.href);
+                    alert('Link berhasil disalin ke clipboard!');
+                }
+            } catch (err) {
+                console.log('Error sharing:', err);
+            }
+        });
     </script>
 </body>
 
